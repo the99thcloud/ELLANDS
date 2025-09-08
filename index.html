@@ -387,7 +387,14 @@
                 "2025-08-21": { title: "【飛碟電台】夜光家族 專訪播出", location: "線上收聽", time: "20:00 - 21:00", type: 'online', url: 'https://www.uforadio.com.tw/' },
                 "2025-08-24": { title: "【閃閃】Tobii〈Hotels Lobby〉Dance Cover 快閃", location: "信義Bellavita寶麗廣場", time: "20:30", type: 'physical' },
                 "2025-08-30": { title: "【飛碟電台】UFOSTAR聊天室 專訪播出", location: "線上收聽", time: "18:00 - 19:00", type: 'online', url: 'https://www.uforadio.com.tw/' },
-                "2025-08-31": { title: "【Ashlee】大學聲 YOUNG VOICE演唱會", location: "華山 Legacy", time: "16:00 開始", type: 'physical', url: 'https://www.facebook.com/share/p/19TaedCKat/', details: '票價：1200元', ticketUrl: 'https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P0YOKS1X&tapeID=en04ZIzUn#' }
+                "2025-08-31": { title: "【Ashlee】大學聲 YOUNG VOICE演唱會", location: "華山 Legacy", time: "16:00 開始", type: 'physical', url: 'https://www.facebook.com/share/p/19TaedCKat/', details: '票價：1200元', ticketUrl: 'https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P0YOKS1X&tapeID=en04ZIzUn#' },
+                "2025-09-08": { title: "【KKBOX一起聽】玉歆", location: "線上活動", time: "21:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
+                "2025-09-09": { title: "【KKBOX一起聽】閃閃", location: "線上活動", time: "20:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
+                "2025-09-11": { title: "【KKBOX一起聽】Cherry", location: "線上活動", time: "21:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
+                "2025-09-12": { title: "【KKBOX一起聽】Ashlee", location: "線上活動", time: "22:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
+                "2025-09-15": { title: "【KKBOX一起聽】若熙", location: "線上活動", time: "20:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
+                "2025-09-21": { title: "【若熙】JEON SOMI《COLSER》Dance Cover 快閃", location: "信義香堤廣場", time: "20:00", type: 'physical' },
+                "2025-09-27": { title: "【玉歆】Yeji 禮志《River》Dance Cover 快閃", location: "信義寶麗廣場", time: "20:00", type: 'physical' }
             };
             
             let currentDate = new Date();
@@ -454,7 +461,8 @@
                     }
                 } else if (event.type === 'online') {
                     if (event.url) {
-                         buttonsHTML += `<a href="${event.url}" target="_blank" class="action-button ml-2">${listenIcon}線上收聽</a>`;
+                         const buttonText = event.title.includes("KKBOX") ? "一起聽" : "線上收聽";
+                         buttonsHTML += `<a href="${event.url}" target="_blank" class="action-button ml-2">${listenIcon}${buttonText}</a>`;
                     }
                 }
                 
