@@ -394,7 +394,10 @@
                 "2025-09-12": { title: "【KKBOX一起聽】Ashlee", location: "線上活動", time: "22:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
                 "2025-09-15": { title: "【KKBOX一起聽】若熙", location: "線上活動", time: "20:00", type: 'online', url: 'https://www.kkbox.com/tw/tc/listen-with/artist/L_anTz-3f0Z5Qk0F055I708K' },
                 "2025-09-21": { title: "【若熙】JEON SOMI《COLSER》Dance Cover 快閃", location: "信義香堤廣場", time: "20:00", type: 'physical' },
-                "2025-09-27": { title: "【玉歆】Yeji 禮志《River》Dance Cover 快閃", location: "信義寶麗廣場", time: "20:00", type: 'physical' }
+                "2025-09-27": { title: "【玉歆】Yeji 禮志《River》Dance Cover 快閃", location: "信義寶麗廣場", time: "20:00", type: 'physical' },
+                "2025-10-16": { title: "【ELL&s】2025臺北時裝週", location: "松山文創園區", time: "", type: 'physical', url: 'https://tpefw.com/' },
+                "2025-10-18": { title: "【ELL&s】國立高雄科技大學第一校區民歌音樂會", location: "國立高雄科技大學第一校區D001演藝廳", time: "14:30 開始", type: 'physical', url: 'https://mis.nkust.edu.tw/p/406-1097-96700,r840.php?Lang=zh-tw', details: '14:00入場' },
+                "2025-10-19": { title: "【閃閃】2025臺北時裝週", location: "松山文創園區", time: "", type: 'physical', url: 'https://tpefw.com/' }
             };
             
             let currentDate = new Date();
@@ -407,11 +410,11 @@
                 let startTime, endTime;
                 const datePart = dateString.replace(/-/g, '');
 
-                if (event.time.includes('-')) {
+                if (event.time && event.time.includes('-')) {
                     const times = event.time.replace(/ /g, '').split('-');
                     startTime = times[0].replace(':', '') + '00';
                     endTime = times[1].replace(':', '') + '00';
-                } else if (event.time.includes('開始') || /^\d{2}:\d{2}$/.test(event.time)) {
+                } else if (event.time && (event.time.includes('開始') || /^\d{2}:\d{2}$/.test(event.time))) {
                     startTime = event.time.split(' ')[0].replace(':', '') + '00';
                     const startHour = parseInt(startTime.substring(0, 2));
                     const endHour = (startHour + 1).toString().padStart(2, '0');
@@ -450,7 +453,11 @@
                 buttonsHTML = `<a href="${calendarLink}" target="_blank" class="action-button">${calendarIcon}新增至行事曆</a>`;
                 if (event.type === 'physical') {
                     const encodedLocation = encodeURIComponent(event.location);
-                    const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
+                    let mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
+                    // Special case for NKUST as Google Maps needs more specific query
+                    if(event.location.includes("國立高雄科技大學第一校區")){
+                        mapsLink = `https://www.google.com/maps/search/?api=1&query=國立高雄科技大學第一校區D001演藝廳`;
+                    }
                     buttonsHTML += `<a href="${mapsLink}" target="_blank" class="action-button ml-2">${navIcon}導航</a>`;
                     if (event.url) {
                         const buttonText = event.title.includes("舞蹈班") ? "報名資訊" : "活動資訊";
@@ -470,7 +477,7 @@
                     <div class="text-left w-full">
                         <p class="text-lg font-bold text-white">${month}/${day} 活動</p>
                         <p class="text-pink-100 mt-1">${event.title}</p>
-                        <p class="text-sm text-pink-200/80 mt-1">時間：${event.time || ''}</p>
+                        <p class="text-sm text-pink-200/80 mt-1">時間：${event.time || '全天'}</p>
                         <p class="text-sm text-pink-200/80 mt-1">地點：${event.location}</p>
                         ${detailsHTML}
                         <div class="flex flex-wrap">${buttonsHTML}</div>
