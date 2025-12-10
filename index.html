@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELL&s - 第99朵雲 - The 99th Cloud</title>
+    <!-- 即使是範例，我們保留原本的 favicon 設定 -->
     <link rel="icon" type="image/png" href="./images/Favicon.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,9 +143,10 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="hero" class="h-screen flex flex-col justify-end items-center bg-cover bg-center" style="background-image: url('./images/ellands.jpg');">
-        <div class="text-center p-8 rounded-lg">
-        <img src="https://i.meee.com.tw/LzSPz1T.png" alt="Cloud 99 Logo" class="mx-auto h-24">
+    <!-- 這裡使用了本地圖片，預覽時可能會顯示背景色 -->
+    <section id="hero" class="h-screen flex flex-col justify-end items-center bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(26,18,16,0.3), #1a1210), url('./images/ellands.jpg');">
+        <div class="text-center p-8 rounded-lg mb-12">
+            <img src="https://i.meee.com.tw/LzSPz1T.png" alt="Cloud 99 Logo" class="mx-auto h-24 drop-shadow-lg">
         </div>
     </section>
 
@@ -156,8 +158,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
                 <!-- Member Cards -->
                 <div class="text-center group">
-                    <div class="relative overflow-hidden rounded-lg mb-4">
-                        <img src="./images/Rosie.jpg" alt="成員 若熙" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="relative overflow-hidden rounded-lg mb-4 bg-gray-800 aspect-[3/4]">
+                        <!-- 加入 onerror 以在預覽時顯示佔位圖 -->
+                        <img src="./images/Rosie.jpg" alt="成員 若熙" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/300x400/3d2b25/fceded?text=Rosie';">
                          <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-end p-4">
                             <p class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">團內的神秘擔當與領舞。</p>
                         </div>
@@ -171,8 +174,8 @@
                     </div>
                 </div>
                 <div class="text-center group">
-                     <div class="relative overflow-hidden rounded-lg mb-4">
-                        <img src="./images/ashlee.jpg" alt="成員 Ashlee" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                     <div class="relative overflow-hidden rounded-lg mb-4 bg-gray-800 aspect-[3/4]">
+                        <img src="./images/ashlee.jpg" alt="成員 Ashlee" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/300x400/3d2b25/fceded?text=Ashlee';">
                          <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-end p-4">
                             <p class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">溫柔而堅定的主唱，歌聲能治癒人心。</p>
                         </div>
@@ -186,8 +189,8 @@
                     </div>
                 </div>
                 <div class="text-center group">
-                     <div class="relative overflow-hidden rounded-lg mb-4">
-                        <img src="./images/shan.jpg" alt="成員 閃閃" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                     <div class="relative overflow-hidden rounded-lg mb-4 bg-gray-800 aspect-[3/4]">
+                        <img src="./images/shan.jpg" alt="成員 閃閃" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/300x400/3d2b25/fceded?text=Shan';">
                          <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-end p-4">
                             <p class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">團體的門面，舞台上的仙子。</p>
                         </div>
@@ -201,8 +204,8 @@
                     </div>
                 </div>
                 <div class="text-center group">
-                     <div class="relative overflow-hidden rounded-lg mb-4">
-                        <img src="./images/Theia.jpg" alt="成員 玉歆" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                     <div class="relative overflow-hidden rounded-lg mb-4 bg-gray-800 aspect-[3/4]">
+                        <img src="./images/Theia.jpg" alt="成員 玉歆" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/300x400/3d2b25/fceded?text=Theia';">
                          <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-end p-4">
                             <p class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">帶領團隊前進的隊長與主舞。</p>
                         </div>
@@ -211,21 +214,6 @@
                     <p class="text-amber-200">隊長 / 主舞</p>
                     <div class="mt-2">
                         <a href="https://www.instagram.com/theia_04_22/" target="_blank" class="inline-block text-pink-200 hover:text-white transition">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 012.153 2.153c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-2.153 2.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-2.153-2.153c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.023.047 1.351.058 3.807.058h.468c2.456 0 2.784-.011 3.807-.058.975-.045 1.504-.207 1.857-.344.467-.182.8-.398 1.15-.748.35-.35.566-.683-.748-1.15.137-.353-.3-.882-.344-1.857.047-1.023.058-1.351.058-3.807v-.468c0-2.456-.011-2.784-.058-3.807-.045-.975-.207-1.504-.344-1.857a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 1.802a3.333 3.333 0 110 6.666 3.333 3.333 0 010-6.666zm5.338-3.205a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z" clip-rule="evenodd" /></svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="text-center group">
-                     <div class="relative overflow-hidden rounded-lg mb-4">
-                        <img src="./images/Cherry.jpg" alt="成員 Cherry" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
-                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 flex items-end p-4">
-                            <p class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">活力滿點的忙內與副隊長。</p>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white font-serif">Cherry</h3>
-                    <p class="text-amber-200">副隊長 / 忙內</p>
-                    <div class="mt-2">
-                        <a href="https://www.instagram.com/cherry._.416/" target="_blank" class="inline-block text-pink-200 hover:text-white transition">
                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 012.153 2.153c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-2.153 2.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-2.153-2.153c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.023.047 1.351.058 3.807.058h.468c2.456 0 2.784-.011 3.807-.058.975-.045 1.504-.207 1.857-.344.467-.182.8-.398 1.15-.748.35-.35.566-.683-.748-1.15.137-.353-.3-.882-.344-1.857.047-1.023.058-1.351.058-3.807v-.468c0-2.456-.011-2.784-.058-3.807-.045-.975-.207-1.504-.344-1.857a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 1.802a3.333 3.333 0 110 6.666 3.333 3.333 0 010-6.666zm5.338-3.205a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z" clip-rule="evenodd" /></svg>
                         </a>
                     </div>
@@ -397,7 +385,47 @@
                 "2025-09-27": { title: "【玉歆】Yeji 禮志《River》Dance Cover 快閃", location: "信義寶麗廣場", time: "20:00", type: 'physical' },
                 "2025-10-16": { title: "【ELL&s】2025臺北時裝週", location: "松山文創園區", time: "", type: 'physical', url: 'https://tpefw.com/' },
                 "2025-10-18": { title: "【ELL&s】國立高雄科技大學第一校區民歌音樂會", location: "國立高雄科技大學第一校區D001演藝廳", time: "14:30 開始", type: 'physical', url: 'https://mis.nkust.edu.tw/p/406-1097-96700,r840.php?Lang=zh-tw', details: '14:00入場' },
-                "2025-10-19": { title: "【閃閃】2025臺北時裝週", location: "松山文創園區", time: "", type: 'physical', url: 'https://tpefw.com/' }
+                "2025-10-19": { title: "【閃閃】2025臺北時裝週", location: "松山文創園區", time: "", type: 'physical', url: 'https://tpefw.com/' },
+                // 新增活動
+                "2025-11-08": { 
+                    title: "【ELL&s】TPVL台灣職業排球聯賽開球嘉賓", 
+                    location: "臺北市立大學天母體育館", 
+                    time: "15:00 開始", 
+                    type: 'physical', 
+                    url: 'https://www.facebook.com/EastPowerVolleyballClub',
+                    ticketUrl: 'https://www.famiticket.com.tw/Home/Activity/Info/awB3AFAAawBGAGgARwBtAEwAWQByAFAAbwBZAEkAYwB3AHcAawBXAHcAeQB5AGIAbwBaAGoAUwBtAEUAdAB6AG4AWQBrADAAaABMAFQANABIAG4AawA9AA2',
+                    liveUrl: 'https://www.youtube.com/@tpvl.official'
+                },
+                "2025-11-09": { 
+                    title: "2025彌陀港虱目魚文化節", 
+                    location: "彌陀(南寮)漁港海岸光廊", 
+                    time: "17:30 - 18:00", 
+                    type: 'physical', 
+                    url: 'https://www.facebook.com/share/p/1H4mJeDeff/' 
+                },
+                "2025-12-14": { 
+                    title: "【Ashlee】9Gna專場嘉賓", 
+                    location: "後台BackStage Café", 
+                    time: "15:30 - 17:30", 
+                    type: 'physical', 
+                    url: 'https://www.instagram.com/p/DQ5zLP5EqLV/',
+                    ticketUrl: 'https://kktix.com/events/iv6g8re/registrations/new' 
+                },
+                "2025-12-20": { 
+                    title: "【Ashlee】2025崇光中學校慶舞會", 
+                    location: "崇光中學操場", 
+                    time: "09:15 開始", 
+                    type: 'physical', 
+                    url: 'https://www.instagram.com/p/DR83KZXEce9/',
+                    details: '09:00進場'
+                },
+                "2025-12-31": { 
+                    title: "【ELL&s】2026金門跨年晚會", 
+                    location: "金城鎮莒光共融公園", 
+                    time: "18:30 - 00:30", 
+                    type: 'physical', 
+                    url: 'https://cabkc.kinmen.gov.tw/activitysoon?uid=79&pid=1012' 
+                }
             };
             
             let currentDate = new Date();
@@ -449,6 +477,7 @@
                 const infoIcon = `<svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>`;
                 const listenIcon = `<svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1 1 0 00-1 1v10.191a2.5 2.5 0 102 1.309V8.21a1 1 0 00-.293-.707L8.414 6.21a1 1 0 00-.707-.293H7zM14 4a1 1 0 00-1 1v6.191a2.5 2.5 0 102 1.309V5a1 1 0 00-1-1z" /></svg>`;
                 const ticketIcon = `<svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M1.75 1.75a.75.75 0 00-1.5 0v1.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75v-1.5a.75.75 0 00-.75-.75zM17.5 3.25a.75.75 0 01.75-.75h1.5a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V4a.75.75 0 01-.75-.75zM3.25 17.5a.75.75 0 01-.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 011.75 17h.75c.414 0 .75.336.75.75zM17 16.75a.75.75 0 00.75.75h.75v1.5a.75.75 0 001.5 0v-1.5a.75.75 0 00-.75-.75h-1.5a.75.75 0 00-.75.75zM9.03 8.03a.75.75 0 00-1.06 0l-2.5 2.5a.75.75 0 001.06 1.06L9 9.06l2.47 2.47a.75.75 0 001.06-1.06l-2.5-2.5zM4.5 5.5a.75.75 0 000 1.5h11a.75.75 0 000-1.5h-11z" /></svg>`;
+                const videoIcon = `<svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z" /></svg>`;
 
                 buttonsHTML = `<a href="${calendarLink}" target="_blank" class="action-button">${calendarIcon}新增至行事曆</a>`;
                 if (event.type === 'physical') {
@@ -465,6 +494,9 @@
                     }
                     if (event.ticketUrl) {
                         buttonsHTML += `<a href="${event.ticketUrl}" target="_blank" class="action-button ml-2">${ticketIcon}售票資訊</a>`;
+                    }
+                    if (event.liveUrl) {
+                        buttonsHTML += `<a href="${event.liveUrl}" target="_blank" class="action-button ml-2">${videoIcon}線上直播</a>`;
                     }
                 } else if (event.type === 'online') {
                     if (event.url) {
